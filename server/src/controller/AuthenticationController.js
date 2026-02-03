@@ -1,4 +1,4 @@
-const {Login} = require('../services/AuthenticationService');
+const {Login,getUsers} = require('../services/AuthenticationService');
 class LoginController {
     async index(req, res) {
         try{
@@ -8,7 +8,18 @@ class LoginController {
         }
     }
 }
+
+class GetUsersController {
+    async index(req,res){
+        try{
+            await getUsers(req,res);
+        }catch(err){
+            console.log(err)
+        }
+    }
+}
 module.exports ={
     LoginController: new LoginController(),
+    GetUsersController: new GetUsersController(),
 }
 

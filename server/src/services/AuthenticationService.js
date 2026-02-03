@@ -27,4 +27,10 @@ async function Login(req, res) {
     // Trả về token cho client
     return res.json({ token });
   };
-module.exports = {Login};
+async function getUsers(req,res){
+  const users = await Users.find();
+  return res.status(200).json({users})
+}
+
+  
+module.exports = {Login,getUsers};

@@ -17,7 +17,6 @@ async function getUser(req,res) {
     const user = await Users.findOne({username});
     return res.status(203).json({user});
 };
-
 async function getUserById(req,res) {
     const {id} = req.params;
     const user = await Users.findById(id);

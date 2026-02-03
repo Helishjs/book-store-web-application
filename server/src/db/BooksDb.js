@@ -3,13 +3,16 @@ const { Schema } = mongoose;
 
 // Định nghĩa Schema người dùng
 const BookSchema = new Schema({
-  author: { type: String}, 
-  content: { type: String}, 
-  genre: { type: String},  
-  imageUrl: { type: String},   
-  name: { type: String},
-  title: { type: String},
-  publicationDate: { type: Date},
+  author: { type: String ,required:true}, 
+  content: { type: String,required:true}, 
+  genre: { type: String,required:true},  
+  imageUrl: { type: String,required:true},   
+  name: { type: String,required:true},
+  title: { type: String,required:true},
+  issuAt:{type:Date},
+  show:{type:Boolean,default:true},
+  softDelete:{type:Boolean,default:false},
+  deleteAt:{type:Date,default:null},
 });
 
 

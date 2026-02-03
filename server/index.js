@@ -9,13 +9,13 @@ const port = 3001;
 
 // Cấu hình CORS
 app.use(cors({
-  origin: 'http://localhost:3000',
-  methods: ['GET', 'POST'],
-  allowedHeaders: ['Content-Type'],
+  origin: 'http://localhost:3000', // Cho phép truy cập từ địa chỉ này
+  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Các phương thức được phép
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
 // Middleware để xử lý dữ liệu body
-app.use(express.urlencoded({ extended: true }));  // Để xử lý form data
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());  // Để xử lý JSON request body
 
 // Kết nối DB và các router

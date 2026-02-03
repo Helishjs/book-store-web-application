@@ -16,7 +16,7 @@ const UserSchema = new Schema({
   email: { 
     type: String, 
     required: [true, "email is required"],
-    match: [/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, "email is invalid"],
+    // match: [/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, "email is invalid"],
   },
   role: { type: String, default: "user", enum: ["user", "admin"] },
   issueAt: {type: Date,default: Date.now()}

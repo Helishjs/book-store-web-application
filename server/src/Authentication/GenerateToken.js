@@ -12,6 +12,7 @@ const  generateToken=(user)=>{
         userId: user.id,
         username: user.username,
         email: user.email,
+        role: user.role,
         iat: Math.floor(Date.now()/1000),
         exp:Math.floor(Date.now()/1000) + (60*60)
     }
@@ -21,17 +22,18 @@ const  generateToken=(user)=>{
     });
     return token;
 };
-const authenticationToken = (req,res) =>{
-    const authHeader = req.header['authorization'];
+const authenticationToken = (req,res,next) =>{
+    const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
     if(!token){
         res.status(401).json({messenger: "Token hasn't provided!"});
     }
     try{
-        const verifyed = jwt.verify(token);
+        const verifyed = jwt.verify(token,jwtsecretkey);
         req.user = verifyed;
+        next();
     }catch(err){
-        res.status(500).json({messenger: "token is invalid"});
+        res.status(500).json({messenger: "token is invalid",err: err});
     }
 }
 module.exports = {generateToken,authenticationToken};
